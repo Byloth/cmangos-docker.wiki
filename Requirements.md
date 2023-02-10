@@ -7,7 +7,7 @@
 To install Docker, visit its [**download page**](https://docs.docker.com/get-docker/) and select your desired operating system.  
 The download of the installable executable will start; once done, run it and follow the prompts.
 
-### Verify the installation
+### Does it work?
 
 To check whether the installation was successful, open a shell or command prompt and simply type<sup>1</sup>:
 
@@ -48,5 +48,4 @@ For more examples and ideas, visit:
 
 ---
 
-1. If you're using a Linux-based operating system, you'll probably need to prepend a `sudo` to each `docker` command you run.  
-Due to the way Docker works in a Linux environment, it requires you to run as superuser. <sub>[(read more...)](https://docs.docker.com/engine/install/linux-postinstall/)</sub>
+1. If you're using a Linux-based operating system, you'll probably need to prepend a `sudo` to each `docker` command you run. Due to the way Docker works in a Linux environment, it requires you to run as superuser. <sub>[(read more...)](https://docs.docker.com/engine/install/linux-postinstall/)</sub>
