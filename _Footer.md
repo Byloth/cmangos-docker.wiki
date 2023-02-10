@@ -1,0 +1,1 @@
+<sub>If you encounter **problems** with any of the steps described in this documentation, you have found **outdated content**, it doesn't seem **clear enough** to you or -in general- if you have any **suggestions** to improve it, feel free to [**open an Issue**](https://github.com/Byloth/cmangos-docker/issues/new/choose)... It'll be welcome! 🙃</sub>
