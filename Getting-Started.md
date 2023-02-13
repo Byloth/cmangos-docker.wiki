@@ -43,6 +43,14 @@ docker pull ghcr.io/byloth/cmangos/tbc/builder:latest
 
 </details>
 
+> <picture>
+>   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/info.svg">
+>   <img alt="Info" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/info.svg">
+> </picture>
+>
+> - The first image downloaded is the `runner`: lighter and aimed at optimizing execution. 
+> - The second image is the `builder`: the one to be used during maintenance.
+
 ## Configuration
 
 ### Create project directory
@@ -50,10 +58,10 @@ docker pull ghcr.io/byloth/cmangos/tbc/builder:latest
 Create a new directory on your computer to store all the stuff related to your WoW server.  
 It's best not to use the same directory as the client: keep them separated from each other.
 
-Download the [`docker-compose.yml`](https://raw.githubusercontent.com/Byloth/cmangos-docker/master/docker-compose.yml)<sup>1</sup> file inside the newly created directory; make sure you don't rename it.  
+Download the [`cmangos-docker.zip`](https://github.com/Byloth/cmangos-docker/archive/refs/heads/master.zip)<sup>1</sup> archive, open and extract it inside the newly created directory.  
 
-Actually, this file is _ready-to-use_ and -for this reason- I had to choose a specific version to support; I chose `tbc` since it's my favourite one.  
-If you've decided to use another version, open this file using a simple text editor (e.g. `notepad.exe`) and be sure to replace the two occurrences of `tbc` with the correct version of your choice.
+Actually, the project is _ready-to-use_ and -for this reason- I had to choose a specific version to support; I chose `tbc` since it's my favourite one. 🥰  
+If you've decided to use another version, open the file named `docker-compose.yml` using a simple text editor (e.g. `notepad.exe`) and be sure to replace all the two occurrences of `tbc` with the correct version of your choice.
 
 > <picture>
 >   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/warning.svg">
