@@ -27,22 +27,156 @@ docker pull ghcr.io/byloth/cmangos/<version>/builder:latest
 <details>
 <summary><strong>e.g.</strong></summary>
 
-For instance, let's say I wish to support up to the `tbc` version of the client.
-
-What I have to type is:
+For instance, let's say you wish to support up to the `tbc` version of the client...  
+What you have to type is:
 
 ```sh
 docker pull ghcr.io/byloth/cmangos/tbc:latest
 docker pull ghcr.io/byloth/cmangos/tbc/builder:latest
 ```
+> <picture>
+>   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/tip.svg">
+>   <img alt="Tip" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/tip.svg">
+> </picture>
+>
+> Be sure to replace the `<` and `>` characters as well!
+
 </details>
 
 ## Configuration
 
-Actually, due to legal reasons and copyright policies, CMaNGOS (and -of course- CMaNGOS Docker) cannot be distributed _ready-to-run_ (or -at least- not at 100% of its functionality)...  
-In fact, it needs **some extra copyrighted files** from Blizzard Entertainment®.  
+### Create project directory
 
-These files -on the other hand- are present within the WoW client: the same client you need to play.  
-For this reason, if you've purchased and legally own a copy of the client, you can use a tool to extract these files directly from it.
+Create a new directory on your computer to store all the stuff related to your WoW server.  
+It's best not to use the same directory as the client: keep them separated from each other.
 
-> _... to be continued..._
+Download the [`docker-compose.yml`](https://raw.githubusercontent.com/Byloth/cmangos-docker/master/docker-compose.yml)<sup>1</sup> file inside the newly created directory; make sure you don't rename it.  
+
+Actually, this file is _ready-to-use_ and -for this reason- I had to choose a specific version to support; I chose `tbc` since it's my favourite one.  
+If you've decided to use another version, open this file using a simple text editor (e.g. `notepad.exe`) and be sure to replace the two occurrences of `tbc` with the correct version of your choice.
+
+> <picture>
+>   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/warning.svg">
+>   <img alt="Warning" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/warning.svg">
+> </picture>
+> 
+> This procedure doesn't describe a _production-ready_ stack deployment...  
+> It's just a simple example of the basic working configuration of CMaNGOS Docker.
+>
+> If you're looking for more specific guidance, you may find the [Use in Production](../use-in-production) page useful.
+
+### Files extraction from the client
+
+Actually, due to legal reasons and copyright policies, CMaNGOS (and -of course- CMaNGOS Docker) cannot be distributed _ready-to-run_ or -at least- not at 100% of its functionality... In fact, it needs **some extra copyrighted files** from Blizzard Entertainment®.  
+
+These files -fortunately- are present within the WoW client: exact the same client you need to play.  
+For this reason, if you've purchased and legally own a copy, you can use a tool to extract these files directly from it.
+
+To do this, we must first identify the path where the WoW client was installed; copy it.  
+Then type the following lines replacing both the `<path>` and `<version>` placeholders:
+
+<details>
+<summary><strong>Windows Command Prompt</strong> (<code>cmd.exe</code>)</summary>
+
+```sh
+docker run --rm ^
+           --volume "cmangos_mangosd_data:/home/mangos/data" ^
+           --volume "<path>:/home/mangos/wow-client" ^
+    ^
+    ghcr.io/byloth/cmangos/<version>/builder:latest extract
+```
+</details>
+
+<details>
+<summary><strong>Windows PowerShell</strong> (<code>powershell.exe</code>)</summary>
+
+```sh
+docker run --rm `
+           --volume "cmangos_mangosd_data:/home/mangos/data" `
+           --volume "<path>:/home/mangos/wow-client" `
+    `
+    ghcr.io/byloth/cmangos/<version>/builder:latest extract
+```
+</details>
+
+<details>
+<summary><strong>A Unix shell</strong> (e.g. <code>bash</code>)</summary>
+
+```sh
+docker run --rm \
+           --volume "cmangos_mangosd_data:/home/mangos/data" \
+           --volume "<path>:/home/mangos/wow-client" \
+    \
+    ghcr.io/byloth/cmangos/<version>/builder:latest extract
+```
+</details>
+
+### Databases initialization
+
+Since it's the first run, it's necessary to create the databases and load the initial data<sup>2</sup> required by CMaNGOS to work correctly.
+
+Open a new shell or a command prompt inside the server project directory you've created earlier and type the following line:
+
+```sh
+docker compose --project-name "cmangos" up mariadb
+```
+
+Then, within another shell or command prompt, type the following lines (be sure to replace the `<version>` placeholder):
+
+<details>
+<summary><strong>Windows Command Prompt</strong> (<code>cmd.exe</code>)</summary>
+
+```sh
+docker run --rm ^
+           --env MYSQL_SUPERUSER="root" ^
+           --env MYSQL_SUPERPASS="root00" ^
+           --env MANGOS_DBHOST="mariadb" ^
+           --env MANGOS_DBUSER="mangos" ^
+           --env MANGOS_DBPASS="mangos00" ^
+           --network "cmangos_default" ^
+           --volume "cmangos_mangosd_data:/home/mangos/data" ^
+    ^
+    ghcr.io/byloth/cmangos/<version>/builder:latest init-db
+```
+</details>
+
+<details>
+<summary><strong>Windows PowerShell</strong> (<code>powershell.exe</code>)</summary>
+
+```sh
+docker run --rm `
+           --env MYSQL_SUPERUSER="root" `
+           --env MYSQL_SUPERPASS="root00" `
+           --env MANGOS_DBHOST="mariadb" `
+           --env MANGOS_DBUSER="mangos" `
+           --env MANGOS_DBPASS="mangos00" `
+           --network "cmangos_default" `
+           --volume "cmangos_mangosd_data:/home/mangos/data" `
+    `
+    ghcr.io/byloth/cmangos/<version>/builder:latest init-db
+```
+</details>
+
+<details>
+<summary><strong>A Unix shell</strong> (e.g. <code>bash</code>)</summary>
+
+```sh
+docker run --rm \
+           --env MYSQL_SUPERUSER="root" \
+           --env MYSQL_SUPERPASS="root00" \
+           --env MANGOS_DBHOST="mariadb" \
+           --env MANGOS_DBUSER="mangos" \
+           --env MANGOS_DBPASS="mangos00" \
+           --network "cmangos_default" \
+           --volume "cmangos_mangosd_data:/home/mangos/data" \
+    \
+    ghcr.io/byloth/cmangos/<version>/builder:latest init-db
+```
+</details>
+
+---
+
+1. This file may be updated over time.  
+Make sure to check it from time to time and follow the [update procedure](../install-updates#docker-composeyml-file).
+2. This information is about NPCs or mobs that can be found in the game, items or spells that are available or can be cast and quests or events that can be done... In addition, their related stats such as strength, speed or hit points, spawn or drop ratio, experience or gold gained and other stuff like that.  
+If you find something that seems wrong or missing while playing, feel free to [report it](https://github.com/cmangos/issues/issues/new/choose) to the CMaNGOS team.
