@@ -52,3 +52,4 @@ _That's it. Simple as that._ 🤯
 - [Database Management](database-management)
 - [Install Updates](install-updates)
 - [Customization](customization)
+- [Use in Production](use-in-production)
