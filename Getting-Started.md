@@ -58,9 +58,18 @@ docker pull ghcr.io/byloth/cmangos/tbc/builder:latest
 Create a new directory on your computer to store all the stuff related to your WoW server.  
 It's best not to use the same directory as the client: keep them separated from each other.
 
-Download the [`cmangos-docker.zip`](https://github.com/Byloth/cmangos-docker/archive/refs/heads/master.zip)<sup>1</sup> archive, open and extract it inside the newly created directory.  
+Download the [`cmangos-docker.zip`](https://github.com/Byloth/cmangos-docker/archive/refs/heads/master.zip)<sup>1</sup> archive, open and extract it inside the newly created directory.
 
-Actually, the project is _ready-to-use_ and -for this reason- I had to choose a specific version to support; I chose `tbc` since it's my favourite one. 🥰  
+> <picture>
+>   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/tip.svg">
+>   <img alt="Tip" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/tip.svg">
+> </picture>
+>
+> If you're proficient in using [`git`](https://git-scm.com/), you can directly clone this entire repository instead of downloading it.
+
+Note that the project is _ready-to-use_ and -for this reason- I preferred to choose some _default_ values rather than leaving placeholders in the code.  
+For example, I chose to support the `tbc` version of the client since it's my favourite one. 🥰
+
 If you've decided to use another version, open the file named `docker-compose.yml` using a simple text editor (e.g. `notepad.exe`) and be sure to replace all the two occurrences of `tbc` with the correct version of your choice.
 
 > <picture>
@@ -68,8 +77,8 @@ If you've decided to use another version, open the file named `docker-compose.ym
 >   <img alt="Warning" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/warning.svg">
 > </picture>
 > 
-> This procedure doesn't describe a _production-ready_ stack deployment...  
-> It's just a simple example of the basic working configuration of CMaNGOS Docker.
+> This procedure doesn't describe a _production-ready_ stack deployment and contains default password values...  
+> It's just a simple working example of a basic configuration of CMaNGOS Docker.
 >
 > If you're looking for more specific guidance, you may find the [Use in Production](../use-in-production) page useful.
 
@@ -77,8 +86,8 @@ If you've decided to use another version, open the file named `docker-compose.ym
 
 Actually, due to legal reasons and copyright policies, CMaNGOS (and -of course- CMaNGOS Docker) cannot be distributed _ready-to-run_ or -at least- not at 100% of its functionality... In fact, it needs **some extra copyrighted files** from Blizzard Entertainment®.  
 
-These files -fortunately- are present within the WoW client: exact the same client you need to play.  
-For this reason, if you've purchased and legally own a copy, you can use a tool to extract these files directly from it.
+These files -fortunately- are present within the WoW client: the exact the same client you need to play.  
+For this reason, if you've purchased and legally own a copy, you can use a CMaNGOS tool to extract these files directly from it.
 
 To do this, we must first identify the path where the WoW client was installed; copy it.  
 Then type the following lines replacing both the `<path>` and `<version>` placeholders:
@@ -86,7 +95,7 @@ Then type the following lines replacing both the `<path>` and `<version>` placeh
 <details>
 <summary><strong>Windows Command Prompt</strong> (<code>cmd.exe</code>)</summary>
 
-```sh
+```bat
 docker run --rm ^
            --volume "cmangos_mangosd_data:/home/mangos/data" ^
            --volume "<path>:/home/mangos/wow-client" ^
@@ -98,7 +107,7 @@ docker run --rm ^
 <details>
 <summary><strong>Windows PowerShell</strong> (<code>powershell.exe</code>)</summary>
 
-```sh
+```powershell
 docker run --rm `
            --volume "cmangos_mangosd_data:/home/mangos/data" `
            --volume "<path>:/home/mangos/wow-client" `
@@ -134,7 +143,7 @@ Then, within another shell or command prompt, type the following lines (be sure 
 <details>
 <summary><strong>Windows Command Prompt</strong> (<code>cmd.exe</code>)</summary>
 
-```sh
+```bat
 docker run --rm ^
            --env MYSQL_SUPERUSER="root" ^
            --env MYSQL_SUPERPASS="root00" ^
@@ -151,7 +160,7 @@ docker run --rm ^
 <details>
 <summary><strong>Windows PowerShell</strong> (<code>powershell.exe</code>)</summary>
 
-```sh
+```powershell
 docker run --rm `
            --env MYSQL_SUPERUSER="root" `
            --env MYSQL_SUPERPASS="root00" `
