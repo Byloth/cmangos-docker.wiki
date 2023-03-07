@@ -80,13 +80,13 @@ If you've decided to use another version, open the file named `docker-compose.ym
 > This procedure doesn't describe a _production-ready_ stack deployment and contains default password values...  
 > It's just a simple working example of a basic configuration of CMaNGOS Docker.
 >
-> If you're looking for more specific guidance, you may find the [Use in Production](../use-in-production) page useful.
+> If you're looking for more specific guidance, you may find the [Use in Production](use-in-production) page useful.
 
 ### Files extraction from the client
 
 Actually, due to legal reasons and copyright policies, CMaNGOS (and -of course- CMaNGOS Docker) cannot be distributed _ready-to-run_ or -at least- not at 100% of its functionality... In fact, it needs **some extra copyrighted files** from Blizzard Entertainment®.  
 
-These files -fortunately- are present within the WoW client: the exact the same client you need to play.  
+These files -fortunately- are present within the WoW client: the exact same client you need to play.  
 For this reason, if you've purchased and legally own a copy, you can use a CMaNGOS tool to extract these files directly from it.
 
 To do this, we must first identify the path where the WoW client was installed; copy it.  
@@ -194,6 +194,6 @@ docker run --rm \
 ---
 
 1. This file may be updated over time.  
-Make sure to check it from time to time and follow the [update procedure](../install-updates#docker-composeyml-file).
+Make sure to check it from time to time and follow the [update procedure](install-updates#docker-composeyml-file).
 2. This information is about NPCs or mobs that can be found in the game, items or spells that are available or can be cast and quests or events that can be done... In addition, their related stats such as strength, speed or hit points, spawn or drop ratio, experience or gold gained and other stuff like that.  
 If you find something that seems wrong or missing while playing, feel free to [report it](https://github.com/cmangos/issues/issues/new/choose) to the CMaNGOS team.
