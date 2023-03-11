@@ -12,11 +12,11 @@ It doesn't matter if you're a **non-techical _newbie_** who just wants to play w
 
 **CMaNGOS Docker** -as you can tell from the name- is based on [**Docker containers**](https://www.docker.com/resources/what-container/) technology that allows you to run _pre-built_ & _ready-to-use_ applications by simply typing a command into a shell (among -of course- other incredible things).
 
-The main task for the CMaNGOS Docker project is to **maintain** and **provide** these _artifacts_ (called **Docker images**) while yours is simply running them. 😉
+The main task for the CMaNGOS Docker project is to **maintain** and **provide** these _artifacts_ (called **Docker images**) while yours is to simply running them. 😉
 
 ---
 
-Once you've [Docker installed](requirements#installation) on your machine, you're done and good to go! 🚀
+Once you've [Docker installed](requirements#installation) on your machine, you're done and ready to go! 🚀
 
 If it's the first time running it, you may need an [initial configuration](getting-started#configuration), to simply tell CMaNGOS how you want it to run...  
 But even this step is simple and straightforward.
