@@ -191,6 +191,22 @@ docker run --rm \
 ```
 </details>
 
+## Running the server
+
+Once you've initialized the database, you're ready to run your personal WoW server for the first time! 🚀
+
+All you've to do is typing the following line:
+
+```sh
+docker compose --project-name "cmangos" up
+```
+
+### Using the CMaNGOS console
+
+The CMaNGOS server application provides a Command Line Interface on which you can manage users and the server itself.  
+
+> *to be continued...*
+
 ---
 
 1. This file may be updated over time.  
