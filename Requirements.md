@@ -1,4 +1,4 @@
-# Assumption
+# Prerequisites
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/info.svg">
