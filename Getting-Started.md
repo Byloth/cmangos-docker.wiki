@@ -10,9 +10,11 @@ With this principle in mind, we can now begin! 🚀
 First of all, you have to decide up to which client version you want your server to support.  
 Both CMaNGOS and CMaNGOS Docker use **three keywords** to identify it; select the one you need and **keep it in mind** for the next steps:
 
-- **`classic`** → World of Warcraft® **v1.12.x**
-- **`tbc`** → World of Warcraft: The Burning Crusade® **v2.4.3**
-- **`wotlk`** → World of Warcraft: Wrath of the Link King® **v3.3.5a**
+|                  Game name                 | Game version |  Keyword  |
+|--------------------------------------------|--------------|-----------|
+|             World of Warcraft®             |  **v1.12.x** | `classic` |
+|   World of Warcraft: The Burning Crusade®  |  **v2.4.3**  |   `tbc`   |
+| World of Warcraft: Wrath of the Link King® |  **v3.3.5a** |  `wotlk`  |
 
 ## Download the images
 
@@ -138,7 +140,10 @@ Open a new shell or a command prompt inside the server project directory you've 
 docker compose up mariadb
 ```
 
-Then, within another shell or command prompt, type the following lines (be sure to replace the `<version>` placeholder):
+From now on, this terminal instance is going to simply print out text indicating that it's working but won't be interactive.  
+As long as it prints the text, it will be up and running; once it will be possible to type a command again, it will mean that the execution of the program has stopped.
+
+So, leave it behind and within another shell or command prompt, type the following lines (be sure to replace the `<version>` placeholder):
 
 <details>
 <summary><strong>Windows Command Prompt</strong> (<code>cmd.exe</code>)</summary>
@@ -191,21 +196,112 @@ docker run --rm \
 ```
 </details>
 
+Once done, go back to the previous terminal (which should still be running) and press the `Ctrl` & `C` keyboard keys at the same time.  
+This will cause the program to print some message about it and the execution of the program will stop within a few seconds.
+
+After that, you will be able to type a new command again.
+
 ## Running the server
 
 Once you've initialized the database, you're ready to run your personal WoW server for the first time! 🚀
 
-All you've to do is typing the following line:
+While you still in the server project directory with the terminal, type the following line:
 
 ```sh
 docker compose up
 ```
 
+As before: this instance will no longer be interactive and, as long as it prints messages, your own CMaNGOS server will be up and running.
+
 ### Using the CMaNGOS console
 
 The CMaNGOS server application provides a Command Line Interface on which you can manage users and the server itself.  
+While your CMaNGOS server is still running, you can access it by typing within a new shell of a command prompt the following line:
 
-> *to be continued...*
+```sh
+docker attach cmangos-mangosd-1
+```
+
+Now you can type GMaNGOS commands.
+
+> <picture>
+>   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/warning.svg">
+>   <img alt="Warning" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/warning.svg">
+> </picture>
+> 
+> Once you're done, **DO NOT** press `Ctrl` & `C` to exit the console.  
+> It will cause the program to actually stop running, causing players to be unable to log into the game.
+>
+> To properly exit the console, press `Ctrl` & `P` followed by `Ctrl` & `Q`.
+
+#### Creating a new account
+
+To create a new account, simply type the following line into the CMaNGOS console, replacing `<username>` and `<password>` respectively:
+
+```sh
+account create <username> <password>
+```
+
+#### Enabling expansion for an account
+
+Regardless of the actual expansion supported by your CMaNGOS server, you can choose for each individual account which expansion it can benefit from.
+
+Just like what happens on official WoW servers when they release a new expansion: the server does actually support that expansion but you're still not allowed to benefit from what the new expansion introduced until you physically purchase it.  
+This setting allows you to implement the same behaviour.
+
+Here's a table describing the various levels of supported expansions:
+
+|                  Game name                 | Game version | Level |
+|--------------------------------------------|--------------|-------|
+|             World of Warcraft®             |  **v1.12.x** |  `0`  |
+|   World of Warcraft: The Burning Crusade®  |  **v2.4.3**  |  `1`  |
+| World of Warcraft: Wrath of the Link King® |  **v3.3.5a** |  `2`  |
+
+> <picture>
+>   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/info.svg">
+>   <img alt="Info" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/info.svg">
+> </picture>
+>
+> Keep in mind that a higher level automatically also includes all of the above.  
+> For example, you cannot allow a user to benefit from `wotlk` without benefiting from `tbc`.
+
+To enable (or -of course- disable) a specific level of supported expansion for an account, all you have to do is typing the following command, replacing both `<username>` and `<level>` accordingly:
+
+```sh
+account set addon <username> <level>
+```
+
+#### Setting GM level for an account
+
+GMs are the Game Masters and -depending on their level- they can perform different actions in the game, such as banning offensive people and teleport stranded players.  
+
+Here a table describing the various GM levels:
+
+|    GM type    | Level |
+|---------------|-------|
+| Normal Player |  `0`  |
+|   Moderator   |  `1`  |
+|  Game Master  |  `2`  |
+| Administrator |  `3`  |
+
+To change the GM level of a specific account, all you have to do is typing the following command, replacing both `<username>` and `<level>` accordingly:
+
+```sh
+account set gmlevel <username> <level>
+```
+
+## Stopping the server
+
+To successfully stop the server, you just need to press `Ctrl` & `C` within the terminal where the CMaNGOS server is running; the one where you [previously](#running-the-server) run the server and which should still print some messages.  
+This should take a while but will eventually stop gracefully.
+
+# Next steps
+
+- [Server Configuration](server-configuration)
+- [Database Management](database-management)
+- [Install Updates](install-updates)
+- [Customization](customization)
+- [Use in Production](use-in-production)
 
 ---
 
