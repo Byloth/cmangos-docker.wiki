@@ -135,7 +135,7 @@ Since it's the first run, it's necessary to create the databases and load the in
 Open a new shell or a command prompt inside the server project directory you've created earlier and type the following line:
 
 ```sh
-docker compose --project-name "cmangos" up mariadb
+docker compose up mariadb
 ```
 
 Then, within another shell or command prompt, type the following lines (be sure to replace the `<version>` placeholder):
@@ -198,7 +198,7 @@ Once you've initialized the database, you're ready to run your personal WoW serv
 All you've to do is typing the following line:
 
 ```sh
-docker compose --project-name "cmangos" up
+docker compose up
 ```
 
 ### Using the CMaNGOS console
