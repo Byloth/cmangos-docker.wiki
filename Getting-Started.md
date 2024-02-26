@@ -98,7 +98,7 @@ Then type the following lines replacing both the `<path>` and `<version>` placeh
 <summary><strong>Windows Command Prompt</strong> (<code>cmd.exe</code>)</summary>
 
 ```bat
-docker run --rm ^
+docker run -it --rm ^
            --volume "cmangos_mangosd_data:/home/mangos/data" ^
            --volume "<path>:/home/mangos/wow-client" ^
     ^
@@ -110,7 +110,7 @@ docker run --rm ^
 <summary><strong>Windows PowerShell</strong> (<code>powershell.exe</code>)</summary>
 
 ```powershell
-docker run --rm `
+docker run -it --rm `
            --volume "cmangos_mangosd_data:/home/mangos/data" `
            --volume "<path>:/home/mangos/wow-client" `
     `
@@ -122,7 +122,7 @@ docker run --rm `
 <summary><strong>A Unix shell</strong> (e.g. <code>bash</code>)</summary>
 
 ```sh
-docker run --rm \
+docker run -it --rm \
            --volume "cmangos_mangosd_data:/home/mangos/data" \
            --volume "<path>:/home/mangos/wow-client" \
     \
@@ -149,7 +149,7 @@ So, leave it behind and within another shell or command prompt, type the followi
 <summary><strong>Windows Command Prompt</strong> (<code>cmd.exe</code>)</summary>
 
 ```bat
-docker run --rm ^
+docker run -it --rm ^
            --env MYSQL_SUPERUSER="root" ^
            --env MYSQL_SUPERPASS="root00" ^
            --env MANGOS_DBHOST="mariadb" ^
@@ -166,7 +166,7 @@ docker run --rm ^
 <summary><strong>Windows PowerShell</strong> (<code>powershell.exe</code>)</summary>
 
 ```powershell
-docker run --rm `
+docker run -it --rm `
            --env MYSQL_SUPERUSER="root" `
            --env MYSQL_SUPERPASS="root00" `
            --env MANGOS_DBHOST="mariadb" `
@@ -183,7 +183,7 @@ docker run --rm `
 <summary><strong>A Unix shell</strong> (e.g. <code>bash</code>)</summary>
 
 ```sh
-docker run --rm \
+docker run -it --rm \
            --env MYSQL_SUPERUSER="root" \
            --env MYSQL_SUPERPASS="root00" \
            --env MANGOS_DBHOST="mariadb" \
