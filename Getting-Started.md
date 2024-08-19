@@ -5,6 +5,13 @@ To achieve this, **two different types** of images have been developed: the one 
 
 With this principle in mind, we can now begin! 🚀
 
+> [!WARNING]
+> 
+> This procedure doesn't describe a _production-ready_ stack deployment and contains default password values...  
+> It's just a simple working example of a basic configuration of CMaNGOS Docker.
+>
+> If you're looking for more specific guidance, you may find the [Use in Production](use-in-production) page useful.
+
 # First time run
 
 First of all, you have to decide up to which client version you want your server to support.  
@@ -22,8 +29,8 @@ Once you've selected the supported client version, you can download the related 
 To do so, you need to open a shell or command prompt and type the following lines replacing the `<version>` placeholder with the keyword of your choice:
 
 ```sh
-docker pull ghcr.io/byloth/cmangos/<version>:latest
-docker pull ghcr.io/byloth/cmangos/<version>/builder:latest
+docker pull ghcr.io/byloth/cmangos/<version>/builder:latest  # for maintainance
+docker pull ghcr.io/byloth/cmangos/<version>:latest          # for execution
 ```
 
 <details>
@@ -33,27 +40,17 @@ For instance, let's say you wish to support up to the `tbc` version of the clien
 What you have to type is:
 
 ```sh
-docker pull ghcr.io/byloth/cmangos/tbc:latest
 docker pull ghcr.io/byloth/cmangos/tbc/builder:latest
+docker pull ghcr.io/byloth/cmangos/tbc:latest
 ```
-> <picture>
->   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/tip.svg">
->   <img alt="Tip" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/tip.svg">
-> </picture>
->
-> Be sure to replace the `<` and `>` characters as well!
 
 </details>
 
-> <picture>
->   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/info.svg">
->   <img alt="Info" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/info.svg">
-> </picture>
+> [!IMPORTANT]
 >
-> - The first image downloaded is the `runner`: lighter and aimed at optimizing execution. 
-> - The second image is the `builder`: the one to be used during maintenance.
+> Be sure to replace the `<` and `>` characters as well!
 
-## Configuration
+## Preliminary configuration
 
 ### Create project directory
 
@@ -62,10 +59,7 @@ It's best not to use the same directory as the client: keep them separated from 
 
 Download the [`cmangos-docker.zip`](https://github.com/Byloth/cmangos-docker/archive/refs/heads/master.zip)<sup>1</sup> archive, open and extract it inside the newly created directory.
 
-> <picture>
->   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/tip.svg">
->   <img alt="Tip" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/tip.svg">
-> </picture>
+> [!TIP]
 >
 > If you're proficient in using [`git`](https://git-scm.com/), you can directly clone this entire repository instead of downloading it.
 
@@ -74,15 +68,22 @@ For example, I chose to support the `tbc` version of the client since it's my fa
 
 If you've decided to use another version, open the file named `docker-compose.yml` using a simple text editor (e.g. `notepad.exe`) and be sure to replace all the two occurrences of `tbc` with the correct version of your choice.
 
-> <picture>
->   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/warning.svg">
->   <img alt="Warning" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/warning.svg">
-> </picture>
-> 
-> This procedure doesn't describe a _production-ready_ stack deployment and contains default password values...  
-> It's just a simple working example of a basic configuration of CMaNGOS Docker.
+### Create `.env` file
+
+The `.env` file is a configuration file that allows you to customize your WoW server.
+
+Although it's mandatory for the application to work properly, I couldn't include a ready-made one, due to its nature... This means that you've to create it yourself.  
+You can simply create an empty file, if you don't want to make any changes for now... Otherwise you can start customizing it, by selecting the correct [time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
+
+Here's an example of the `.env` file with a first customization:
+
+```sh
+TZ="Europe/Amsterdam"
+```
+
+> [!NOTE]
 >
-> If you're looking for more specific guidance, you may find the [Use in Production](use-in-production) page useful.
+> You can find other customizations [here](customization).
 
 ### Files extraction from the client
 
@@ -130,7 +131,7 @@ docker run -it --rm \
 ```
 </details>
 
-### Databases initialization
+## Databases initialization
 
 Since it's the first run, it's necessary to create the databases and load the initial data<sup>2</sup> required by CMaNGOS to work correctly.
 
@@ -216,6 +217,8 @@ As before: this instance will no longer be interactive and, as long as it prints
 ### Using the CMaNGOS console
 
 The CMaNGOS server application provides a Command Line Interface on which you can manage users and the server itself.  
+You won't need this during normal use of the application server, but it might be useful in case you need to register a new user.
+
 While your CMaNGOS server is still running, you can access it by typing within a new shell of a command prompt the following line:
 
 ```sh
@@ -224,10 +227,7 @@ docker attach cmangos-mangosd-1
 
 Now you can type GMaNGOS commands.
 
-> <picture>
->   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/warning.svg">
->   <img alt="Warning" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/warning.svg">
-> </picture>
+> [!WARNING]
 > 
 > Once you're done, **DO NOT** press `Ctrl` & `C` to exit the console.  
 > It will cause the program to actually stop running, causing players to be unable to log into the game.
@@ -257,10 +257,7 @@ Here's a table describing the various levels of supported expansions:
 |   World of Warcraft: The Burning Crusade®  |  **v2.4.3**  |  `1`  |
 | World of Warcraft: Wrath of the Link King® |  **v3.3.5a** |  `2`  |
 
-> <picture>
->   <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/info.svg">
->   <img alt="Info" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/info.svg">
-> </picture>
+> [!NOTE]
 >
 > Keep in mind that a higher level automatically also includes all of the above.  
 > For example, you cannot allow a user to benefit from `wotlk` without benefiting from `tbc`.
@@ -292,8 +289,16 @@ account set gmlevel <username> <level>
 
 ## Stopping the server
 
-To successfully stop the server, you just need to press `Ctrl` & `C` within the terminal where the CMaNGOS server is running; the one where you [previously](#running-the-server) run the server and which should still print some messages.  
+To successfully stop the server, you just need to press `Ctrl` & `C` within the terminal where the CMaNGOS server is running (the one where you [previously](#running-the-server) run the server and which should still print some messages).  
 This should take a while but will eventually stop gracefully.
+
+> [!NOTE]
+>
+> If you want to make sure everything was shut down properly, you can run inside your project directory:
+>
+> ```sh
+> docker compose down
+> ```
 
 # Next steps
 
