@@ -1,12 +1,8 @@
 # Prerequisites
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/light-theme/info.svg">
-  <img alt="Info" src="https://github.com/Mqxx/GitHub-Markdown/blob/main/blockquotes/badge/dark-theme/info.svg">
-</picture>
-
-All the contents of this guide assume a basic knowledge of your **Operating System**, its **Terminal** and how to use its **Command Line Interface**.  
-In fact, these topics won't be covered; however, any other softwares or tools used will be described within the limited scope of their specific implementation.
+> [!IMPORTANT]
+> All the contents of this guide assume a basic knowledge of your **Operating System**, its **Terminal** and how to use its **Command Line Interface**.  
+> In fact, these topics won't be covered; however, any other softwares or tools used will be described within the limited scope of their specific implementation.
 
 # Docker
 
