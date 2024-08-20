@@ -7,8 +7,8 @@ With this principle in mind, we can now begin! 🚀
 
 > [!WARNING]
 > 
-> This procedure doesn't describe a _production-ready_ stack deployment and contains default password values...  
-> It's just a simple working example of a basic configuration of CMaNGOS Docker.
+> This procedure doesn't describe a _production-ready_ stack deployment and doesn't delve into security best practices and policies...  
+> It's just a simple practical example of a basic CMaNGOS Docker configuration; be careful to use it directly in a production environment.
 >
 > If you're looking for more specific guidance, you may find the [Use in Production](use-in-production) page useful.
 
@@ -51,10 +51,13 @@ The `.env` file is a configuration file that allows you to customize your WoW se
 Although it's mandatory for the application to work properly, I couldn't include a ready-made one, due to its nature... This means that you've to create it yourself.  
 To simplify this process, there is a `.env.example` file that you can copy and modify using a simple text editor (e.g. `notepad.exe`) to better suit your needs.
 
-It contains 3 different key-value pairs; I will describe them in detail:
+It contains 6 different key-value pairs; I will describe them in detail:
 
-- **`TZ`**: it's the [time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) that specify which time zone the server should use for the time.
+- **`MYSQL_SUPERPASS`**: it's the password of the `root` user that will be used to administer the MySQL database.
+- **`MANGOS_DBUSER`**: it's the username of the user that will be used by the application server to connect to the MySQL database.
+- **`MANGOS_DBPASS`**: it's the passworf of the user that will be used by the application server to connect to the MySQL database.
 - **`WOW_CLIENT_DIR`**: it's the path to the WoW installation directory that you just located in the previous step.
+- **`WOW_TIMEZONE`**: it's the [time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) that specify which time zone the server should use for the time.
 - **`WOW_VERSION`**: it's the keyword that describes which version of WoW client the server have to support that you choose as the first step.
 
 Once you've done with this, save the file and close your text editor.
