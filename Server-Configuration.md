@@ -1,5 +1,9 @@
 # Server Configuration
 
+> [!WARNING]
+>
+> This page is under construction! ⚠
+
 In this section, we'll go over the configuration of the CMaNGOS server using the Docker container.  
 Configurations are injected into the container through a directory mounted as a volume.
 
