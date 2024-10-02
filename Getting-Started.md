@@ -71,6 +71,14 @@ For this reason, if you've purchased and legally own a copy, you can use a CMaNG
 
 To do this, select your environment a follow the steps:
 
+<details open>
+<summary><strong>A Unix shell</strong> (e.g. <code>bash</code>)</summary>
+
+```sh
+./builder/run.sh extract
+```
+</details>
+
 <details>
 <summary><strong>Windows Command Prompt</strong> (<code>cmd.exe</code>)</summary>
 
@@ -101,14 +109,6 @@ docker run -it --rm `
 ```
 </details>
 
-<details>
-<summary><strong>A Unix shell</strong> (e.g. <code>bash</code>)</summary>
-
-```sh
-./builder/run.sh extract
-```
-</details>
-
 ## Databases initialization
 
 Since it's the first run, it's necessary to create the databases and load the initial data<sup>2</sup> required by CMaNGOS to work correctly.
@@ -123,6 +123,14 @@ From now on, this terminal instance is going to simply print out text indicating
 As long as it prints the text, it will be up and running; once it will be possible to type a command again, it will mean that the execution of the program has stopped.
 
 So, leave it behind and within another shell or command prompt, type the following lines (be sure to replace the `<version>` placeholder):
+
+<details open>
+<summary><strong>A Unix shell</strong> (e.g. <code>bash</code>)</summary>
+
+```sh
+./builder/run.sh init-db
+```
+</details>
 
 <details>
 <summary><strong>Windows Command Prompt</strong> (<code>cmd.exe</code>)</summary>
@@ -160,14 +168,6 @@ docker run -it --rm `
            --volume "cmangos_mangosd_data:/home/mangos/data" `
     `
     ghcr.io/byloth/cmangos/<version>/builder:latest init-db
-```
-</details>
-
-<details>
-<summary><strong>A Unix shell</strong> (e.g. <code>bash</code>)</summary>
-
-```sh
-./builder/run.sh init-db
 ```
 </details>
 
