@@ -62,7 +62,7 @@ It contains 6 different key-value pairs; I will describe them in detail:
 
 Once you've done with this, save the file and close your text editor.
 
-### Files extraction from the client
+### Extract files from the client
 
 Actually, due to legal reasons and copyright policies, CMaNGOS (and -of course- CMaNGOS Docker) cannot be distributed _ready-to-run_ or -at least- not at 100% of its functionality... In fact, it needs **some extra copyrighted files** from Blizzard Entertainment®.  
 
@@ -138,7 +138,6 @@ So, leave it behind and within another shell or command prompt, type the followi
 Don't forget to replace the `<version>` placeholder with the correct version of the client you want to support.
 
 ```bat
-
 docker run -it --rm ^
            --env MYSQL_SUPERUSER="root" ^
            --env MYSQL_SUPERPASS="root00" ^
@@ -176,9 +175,38 @@ This will cause the program to print some message about it and the execution of 
 
 After that, you will be able to type a new command again.
 
+### Configure the `realmlist` table
+
+The last step before starting the server consists into allowing the client know which Realms there are, how many and where to find them.  
+CMaNGOS already takes care of this step by applying a basic configuration that should match the usual scenario of a server with a single realm running on the local machine.
+
+However, if your scenario is different or if you find yourself in a loop where the WoW client asks you to choose a realm to join and then -once selected- asks you to select the realm again, and again, and again...  
+You'll probably need to configure the `realmlist` table contained in the `realmd` database.
+
+The queries you'll need to run are the following:
+
+```sql
+DELETE FROM realmlist WHERE id = 1;
+```
+
+```sql
+INSERT INTO realmlist (id, name, address, port, icon, realmflags, timezone, allowedSecurityLevel)
+    VALUES ('1', 'CMaNGOS', '127.0.0.1', '8085', '1', '0', '1', '0');
+```
+
+> [!NOTE]
+>
+> You probably want to configure the `name`, `address` and `port` columns accordingly.
+>
+> All the other fields -honestly- I'm not sure if they actually matter or not; `realmflags` and `timezone` are -actually- configurable via the `mangosd.conf` file.
+
+> [!TIP]
+>
+> If you have no idea how to run these queries, take a look at the [Database management](database-management#querying-databases) page.
+
 ## Running the server
 
-Once you've initialized the database, you're ready to run your personal WoW server for the first time! 🚀
+Once you've initialized the database, you're ready to run your very own WoW server for the first time! 🚀
 
 While you still in the server project directory with the terminal, type the following line:
 
@@ -188,7 +216,7 @@ docker compose up
 
 As before: this instance will no longer be interactive and, as long as it prints messages, your own CMaNGOS server will be up and running.
 
-### Using the CMaNGOS console
+### Use the CMaNGOS console
 
 The CMaNGOS server application provides a Command Line Interface on which you can manage users and the server itself.  
 You won't need this during normal use of the application server, but it might be useful in case you need to register a new user.
@@ -208,7 +236,7 @@ Now you can type GMaNGOS commands.
 >
 > To properly exit the console, press `Ctrl` & `P` followed by `Ctrl` & `Q`.
 
-#### Creating a new account
+#### Create a new account
 
 To create a new account, simply type the following line into the CMaNGOS console, replacing `<username>` and `<password>` respectively:
 
@@ -216,7 +244,7 @@ To create a new account, simply type the following line into the CMaNGOS console
 account create <username> <password>
 ```
 
-#### Enabling expansion for an account
+#### Enable expansion for an account
 
 Regardless of the actual expansion supported by your CMaNGOS server, you can choose for each individual account which expansion it can benefit from.
 
@@ -242,7 +270,7 @@ To enable (or -of course- disable) a specific level of supported expansion for a
 account set addon <username> <level>
 ```
 
-#### Setting GM level for an account
+#### Set GM level for an account
 
 GMs are the Game Masters and -depending on their level- they can perform different actions in the game, such as banning offensive people and teleport stranded players.  
 
