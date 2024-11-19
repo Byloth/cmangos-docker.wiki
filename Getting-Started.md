@@ -69,7 +69,7 @@ Actually, due to legal reasons and copyright policies, CMaNGOS (and -of course- 
 These files -fortunately- are present within the WoW client: the exact same client you need to play.  
 For this reason, if you've purchased and legally own a copy, you can use a CMaNGOS tool to extract these files directly from it.
 
-To do this, select your environment a follow the steps:
+To do this, select your environment and follow the steps:
 
 <details open>
 <summary><strong>A Unix shell</strong> (e.g. <code>bash</code>)</summary>
