@@ -55,7 +55,7 @@ It contains 6 different key-value pairs; I will describe them in detail:
 
 - **`MYSQL_SUPERPASS`**: it's the password of the `root` user that will be used to administer the MySQL database.
 - **`MANGOS_DBUSER`**: it's the username of the user that will be used by the application server to connect to the MySQL database.
-- **`MANGOS_DBPASS`**: it's the passworf of the user that will be used by the application server to connect to the MySQL database.
+- **`MANGOS_DBPASS`**: it's the password of the user that will be used by the application server to connect to the MySQL database.
 - **`WOW_CLIENT_DIR`**: it's the path to the WoW installation directory that you just located in the previous step.
 - **`WOW_TIMEZONE`**: it's the [time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) that specify which time zone the server should use for the time.
 - **`WOW_VERSION`**: it's the keyword that describes which version of WoW client the server have to support that you choose as the first step.
