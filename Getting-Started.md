@@ -122,7 +122,7 @@ docker compose up mariadb
 From now on, this terminal instance is going to simply print out text indicating that it's working but won't be interactive.  
 As long as it prints the text, it will be up and running; once it will be possible to type a command again, it will mean that the execution of the program has stopped.
 
-So, leave it behind and within another shell or command prompt, type the following lines (be sure to replace the `<version>` placeholder):
+So, leave it behind and within another shell or command prompt, type the following lines:
 
 <details open>
 <summary><strong>A Unix shell</strong> (e.g. <code>bash</code>)</summary>
