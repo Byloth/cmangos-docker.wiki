@@ -4,7 +4,7 @@
 >
 > This page is under construction! ⚠
 
-First of all, le'ts start the DB (if it isn't running yet):
+First of all, let's start the DB (if it isn't running yet):
 
 ```sh
 docker compose up mariadb -d
